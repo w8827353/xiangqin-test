@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>相亲市场定位测试 · 12题看清你的竞争力</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#180d14;--bg2:#2a1220;--card:#fffaf6;--card2:#fdf1e7;
+  --ink:#2b1820;--muted:#8a6f76;--rose:#b83a5e;--rose2:#e0607e;
+  --gold:#c99a5c;--gold2:#e8c98f;--line:#efd9cf;
+  --serif:"Songti SC","STSong","Noto Serif SC",SimSun,serif;
+  --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);color:#f7e9e2;min-height:100dvh;
+  background:
+    radial-gradient(600px 420px at 85% -5%,rgba(224,96,126,.35),transparent 60%),
+    radial-gradient(520px 420px at -10% 30%,rgba(201,154,92,.22),transparent 60%),
+    linear-gradient(170deg,var(--bg2),var(--bg) 55%);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px 40px}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.screen{display:none}
+.screen.on{display:block;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
+
+/* cover */
+.eyebrow{text-align:center;letter-spacing:.42em;font-size:11px;color:var(--gold2);text-indent:.42em}
+.rings{display:flex;justify-content:center;margin:26px 0 6px}
+h1{font-family:var(--serif);font-weight:700;text-align:center;font-size:clamp(34px,9vw,46px);line-height:1.25;margin:10px 0 6px;color:#fff6ef}
+h1 .accent{color:var(--gold2)}
+.sub{text-align:center;color:#d9b8ac;font-size:15px;line-height:1.7;margin:0 8px}
+.rule{display:flex;align-items:center;gap:12px;margin:26px 6px}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.rule span{color:var(--gold2);font-size:13px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 2px}
+.chip{border:1px solid rgba(232,201,143,.35);border-radius:14px;padding:14px 12px;text-align:center;background:rgba(255,250,246,.05)}
+.chip b{display:block;font-family:var(--serif);font-size:16px;color:#fff6ef;margin-bottom:3px}
+.chip i{font-style:normal;font-size:12px;color:#c9a294}
+.start{display:block;width:100%;margin:28px 0 12px;border:0;border-radius:999px;padding:17px;font-size:17px;font-weight:700;letter-spacing:.14em;color:#fff;
+  background:linear-gradient(120deg,#a02c4f,var(--rose2) 55%,#d98a5f);box-shadow:0 14px 34px rgba(184,58,94,.45)}
+.start:active{transform:scale(.985)}
+.hint{text-align:center;font-size:12.5px;color:#b98f83;line-height:1.7}
+.dims{text-align:center;margin-top:22px;font-size:13px;color:#d9b8ac;letter-spacing:.08em}
+.dims b{color:var(--gold2);font-weight:600}
+
+/* quiz */
+.qtop{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#c9a294;margin-bottom:10px}
+.qtop b{color:var(--gold2);font-size:15px}
+.bar{height:6px;border-radius:99px;background:rgba(255,250,246,.14);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--rose2));transition:width .35s ease}
+.qcard{background:var(--card);color:var(--ink);border-radius:22px;padding:26px 22px 20px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.qtag{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--rose);border:1px solid #f0c4cf;border-radius:99px;padding:4px 12px;margin-bottom:14px;background:#fdf0f2}
+.qtext{font-family:var(--serif);font-size:21px;line-height:1.55;font-weight:700;margin:0 0 20px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:15px;
+  padding:15px 16px;margin-bottom:11px;font-size:15.5px;line-height:1.5;color:var(--ink);transition:border-color .15s,background .15s}
+.opt .letter{flex:0 0 28px;width:28px;height:28px;border-radius:50%;border:1.5px solid #e3c3b2;color:var(--rose);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.opt:active,.opt.picked{border-color:var(--rose);background:#fdf0f2}
+.opt.picked .letter{background:var(--rose);color:#fff;border-color:var(--rose)}
+.back{background:none;border:0;color:#c9a294;font-size:14px;padding:12px 4px;margin-top:6px}
+.back:disabled{opacity:.35}
+
+/* loading */
+.load{text-align:center;padding:90px 10px}
+.load .heart{font-size:44px;color:var(--rose2);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.load p{color:#d9b8ac;font-size:15px;letter-spacing:.1em}
+
+/* result */
+.rcard{background:var(--card);color:var(--ink);border-radius:24px;padding:28px 22px 24px;box-shadow:0 24px 50px rgba(0,0,0,.42);position:relative;overflow:hidden}
+.rcard::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--gold),var(--rose2),var(--gold))}
+.rlabel{text-align:center;font-size:12px;letter-spacing:.4em;text-indent:.4em;color:var(--muted)}
+.tier{font-family:var(--serif);text-align:center;font-size:32px;font-weight:700;color:var(--rose);margin:10px 0 4px}
+.tierdesc{text-align:center;color:#6d4c55;font-size:14.5px;line-height:1.75;margin:0 4px}
+.scorewrap{display:flex;align-items:center;justify-content:center;gap:22px;margin:22px 0 6px}
+.ring{position:relative;width:128px;height:128px;flex:0 0 128px}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .num b{font-family:var(--serif);font-size:40px;line-height:1;color:var(--ink)}
+.ring .num i{font-style:normal;font-size:11px;color:var(--muted);letter-spacing:.2em;margin-top:4px}
+.beat{text-align:left}
+.beat b{font-family:var(--serif);font-size:24px;color:var(--rose)}
+.beat p{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+h2{font-family:var(--serif);font-size:18px;margin:28px 0 14px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.radar{display:flex;justify-content:center}
+.dimrow{display:grid;grid-template-columns:74px 1fr 38px;align-items:center;gap:10px;margin-bottom:11px;font-size:14px}
+.dimrow .track{height:9px;border-radius:99px;background:#f3e2d8;overflow:hidden}
+.dimrow .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--rose2));width:0;transition:width .9s ease}
+.dimrow .val{text-align:right;font-weight:700;color:var(--rose)}
+.tagrow{display:flex;flex-wrap:wrap;gap:9px}
+.tag{border-radius:99px;padding:8px 15px;font-size:14px;font-weight:600}
+.tag.good{background:#fdf0f2;color:var(--rose);border:1px solid #f0c4cf}
+.tag.up{background:#fbf3e2;color:#96702e;border:1px solid #ecd9ae}
+.note{font-size:14.5px;line-height:1.8;color:#5c4048;margin:12px 0 0}
+.tip{background:var(--card2);border-radius:16px;padding:16px 18px;margin-bottom:11px}
+.tip b{display:block;font-size:15px;color:var(--ink);margin-bottom:5px}
+.tip p{margin:0;font-size:14px;line-height:1.75;color:#6d4c55}
+.match{background:linear-gradient(135deg,#fdf0f2,#fbf3e2);border-radius:16px;padding:18px}
+.match p{margin:0;font-size:14.5px;line-height:1.85;color:#5c4048}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:24px}
+.btn{border:0;border-radius:999px;padding:15px 8px;font-size:15px;font-weight:700;letter-spacing:.06em}
+.btn.primary{color:#fff;background:linear-gradient(120deg,#a02c4f,var(--rose2) 60%,#d98a5f);box-shadow:0 10px 26px rgba(184,58,94,.4)}
+.btn.ghost{background:transparent;color:#f0d5c8;border:1.5px solid rgba(232,201,143,.5)}
+.btn:active{transform:scale(.98)}
+.again{display:block;margin:14px auto 0;background:none;border:0;color:#c9a294;font-size:14px;padding:10px 18px}
+.disclaimer{text-align:center;font-size:12px;color:#9c766c;line-height:1.8;margin-top:26px}
+
+/* poster modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(16,6,11,.88);z-index:50;padding:22px 18px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow:auto}
+.modal.on{display:block}
+.modal img{display:block;width:min(100%,400px);margin:0 auto;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.modal p{text-align:center;color:#e8c9bc;font-size:14px;margin:16px 0 12px}
+.modal .row{display:flex;gap:11px;max-width:400px;margin:0 auto}
+.modal .row .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);
+  background:#fff6ef;color:var(--ink);border-radius:99px;padding:12px 22px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- COVER -->
+  <section class="screen on" id="cover">
+    <div class="eyebrow">DATING MARKET TEST</div>
+    <div class="rings" aria-hidden="true">
+      <svg width="110" height="64" viewBox="0 0 110 64" fill="none">
+        <circle cx="42" cy="34" r="26" stroke="#e8c98f" stroke-width="3"/>
+        <circle cx="70" cy="34" r="26" stroke="#e0607e" stroke-width="3"/>
+        <path d="M70 2l7 9-7 7-7-7z" fill="#fff6ef"/>
+      </svg>
+    </div>
+    <h1>相亲市场<br><span class="accent">定位测试</span></h1>
+    <p class="sub">12道题，测出你在相亲市场里的真实位置<br>优势在哪、短板在哪、怎么提升，一次看清</p>
+    <div class="rule"><span>◆</span></div>
+    <div class="chips">
+      <div class="chip"><b>六维评分</b><i>颜值 · 收入 · 性格等</i></div>
+      <div class="chip"><b>综合定位</b><i>你的竞争力档位</i></div>
+      <div class="chip"><b>优势短板</b><i>强项与可提升项</i></div>
+      <div class="chip"><b>提升建议</b><i>具体可执行的打法</i></div>
+    </div>
+    <button class="start" id="startBtn">开始测试</button>
+    <p class="hint">约2分钟 · 凭第一感觉选最接近你的选项<br>没有标准答案，诚实选结果才准</p>
+    <p class="dims">测评维度：<b>颜值形象</b> · <b>收入实力</b> · <b>性格魅力</b> · <b>家庭条件</b> · <b>情商沟通</b> · <b>生活状态</b></p>
+    <p class="disclaimer">纯属趣味娱乐，结果仅供参考，不构成婚恋建议。</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="quiz">
+    <div class="qtop"><span>第 <b id="qNow">1</b> / 12 题</span><span id="qPct">8%</span></div>
+    <div class="bar"><i id="qBar"></i></div>
+    <div class="qcard">
+      <span class="qtag" id="qTag">颜值形象</span>
+      <p class="qtext" id="qText"></p>
+      <div id="qOpts"></div>
+    </div>
+    <button class="back" id="backBtn">← 上一题</button>
+  </section>
+
+  <!-- LOADING -->
+  <section class="screen" id="loading">
+    <div class="load">
+      <div class="heart">♥</div>
+      <p id="loadText">正在分析你的六维数据…</p>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="result">
+    <div class="rcard">
+      <div class="rlabel">你的相亲市场定位</div>
+      <div class="tier" id="tierName"></div>
+      <p class="tierdesc" id="tierDesc"></p>
+      <div class="scorewrap">
+        <div class="ring">
+          <svg width="128" height="128" viewBox="0 0 128 128">
+            <circle cx="64" cy="64" r="56" fill="none" stroke="#f3e2d8" stroke-width="10"/>
+            <circle id="ringArc" cx="64" cy="64" r="56" fill="none" stroke="url(#grad)" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9"/>
+            <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c99a5c"/><stop offset="1" stop-color="#e0607e"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="num"><b id="totalScore">0</b><i>综合分</i></div>
+        </div>
+        <div class="beat"><b id="beatPct"></b><p>的同龄相亲人群<br>（趣味估算）</p></div>
+      </div>
+
+      <h2>六维雷达图</h2>
+      <div class="radar" id="radar"></div>
+      <div id="dimBars" style="margin-top:16px"></div>
+
+      <h2>你的优势项</h2>
+      <div class="tagrow" id="goodTags"></div>
+      <p class="note" id="goodNote"></p>
+
+      <h2>可提升项</h2>
+      <div class="tagrow" id="upTags"></div>
+      <p class="note" id="upNote"></p>
+
+      <h2>提升建议</h2>
+      <div id="tips"></div>
+
+      <h2>适合你的相亲打法</h2>
+      <div class="match"><p id="matchText"></p></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="posterBtn">保存海报图</button>
+      <button class="btn ghost" id="copyBtn">复制分享文案</button>
+    </div>
+    <button class="again" id="againBtn">↺ 再测一次</button>
+    <p class="disclaimer">纯属趣味娱乐，结果仅供参考，不构成婚恋建议。<br>定位只是参考，合适的人看的是合拍，不是分数。</p>
+  </section>
+</div>
+
+<!-- POSTER MODAL -->
+<div class="modal" id="posterModal" role="dialog" aria-label="结果海报">
+  <img id="posterImg" alt="相亲市场定位测试结果海报">
+  <p>长按图片保存到相册，或点下方按钮下载</p>
+  <div class="row">
+    <button class="btn primary" id="downloadBtn">下载海报</button>
+    <button class="btn ghost" id="closeModal">关闭</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var DIMS = [
+  {key:"look",   name:"颜值形象", good:"形象是你的敲门砖，第一印象就能拉开差距，相亲时照片和见面都占便宜。",
+   up:"形象这块还有提升空间，而且是投入产出比最高的一项——见面前先把这块补上。",
+   tip:{t:"先把形象打理到「干净利落」",p:"发型、合身的衣服、清爽的皮肤状态，比五官本身更影响第一印象。相亲前一周理发、试好一套见面穿搭，照片用近半年真实清晰的正脸照，别用过度修图或墨镜照。"}},
+  {key:"income", name:"收入实力", good:"收入实力扎实，这是相亲市场里最硬的底气之一，谈条件时你有主动权。",
+   up:"收入目前不是你的强项，但这恰恰是最能靠时间改变的一项，规划感比数字本身更打动人。",
+   tip:{t:"把「上进心」做成看得见的证据",p:"收入暂时不高没关系，关键是让对方看到上升曲线：稳定的工作、明确的攒钱/买房计划、正在学的技能。相亲时坦诚说清现状+规划，比含糊其辞或夸大都更加分。"}},
+  {key:"char",   name:"性格魅力", good:"性格是你的隐藏王牌——相处舒服的人，越聊越加分，见面后转化率会很高。",
+   up:"性格魅力这块可以再打开一点，相亲拼到最后，拼的都是相处舒不舒服。",
+   tip:{t:"练「好相处」的三个小习惯",p:"多问对方、少抢话；有分歧先复述对方观点再表达自己；保持稳定的情绪和幽默感。相亲不是辩论赛，让对方跟你聊天感到轻松，就是最大的魅力。"}},
+  {key:"family", name:"家庭条件", good:"家庭条件是你的加分项，父母支持、负担轻，在谈婚论嫁阶段优势会越来越明显。",
+   up:"家庭这块暂时帮不上太多忙，那就把自己的独立和担当亮出来，这同样是硬通货。",
+   tip:{t:"提前想清家庭话题怎么聊",p:"父母养老、婚后住哪、彩礼嫁妆这些话题，提前和家里统一口径，相亲时坦诚但有边界地聊。对方怕的不是条件一般，而是没规划、没担当。"}},
+  {key:"eq",     name:"情商沟通", good:"情商沟通是你的强项，会聊天、懂分寸，相亲局里你很容易让对方有好感。",
+   up:"情商沟通可以再练练——很多相亲不是输在条件，而是输在聊天聊死了。",
+   tip:{t:"相亲聊天记住「七三开」",p:"七分听、三分说，话题从对方的兴趣切入；别查户口式连环提问，也别一上来谈前任和收入细节。聊得来比条件匹配更能推动第二次见面。"}},
+  {key:"life",   name:"生活状态", good:"生活状态健康有朝气，这种「把日子过好」的能力，本身就是很强的吸引力。",
+   up:"生活状态这块调整一下，整个人精气神上来了，其他维度都会跟着涨。",
+   tip:{t:"把生活过成「值得加入」的样子",p:"规律作息、保持运动、有一两个拿得出手的爱好和自己的社交圈。对方选的不只是一个人，是一整套生活方式——你的生活越有滋味，越让人想参与进来。"}}
+];
+
+/* score: 10/8/5/3 per option, order shuffled */
+var QUESTIONS = [
+  {dim:0,q:"去见重要的人之前，你通常会怎么准备？",opts:[
+    ["洗个澡换身干净衣服，就出门了",5],
+    ["提前搭配好穿搭，发型细节都打理到位",10],
+    ["随便穿，舒服最重要",3],
+    ["简单收拾一下，整洁大方就行",8]]},
+  {dim:1,q:"你的收入在同龄人里大概处于什么水平？",opts:[
+    ["明显高于同龄人，比较宽裕",10],
+    ["中等偏下，够花但攒不下太多",5],
+    ["中上水平，生活品质不错",8],
+    ["暂时偏低，还在起步阶段",3]]},
+  {dim:2,q:"朋友眼中的你，更接近哪一种？",opts:[
+    ["随和好相处，跟谁都聊得来",10],
+    ["有点慢热，熟了之后很放得开",8],
+    ["比较内向，不太爱社交",5],
+    ["脾气来得快，但去得也快",3]]},
+  {dim:3,q:"你的家庭氛围和父母支持度如何？",opts:[
+    ["父母开明支持，家庭氛围融洽",10],
+    ["关系不错，大事上能商量",8],
+    ["一般般，各过各的",5],
+    ["家里操心事比较多",3]]},
+  {dim:4,q:"相亲聊天突然冷场了，你会？",opts:[
+    ["自然地抛个新话题，把气氛带起来",10],
+    ["问问对方最近在忙什么，顺着聊",8],
+    ["低头看手机，等对方先开口",5],
+    ["有点慌，越想找话越没话",3]]},
+  {dim:5,q:"你的作息和健康状态怎么样？",opts:[
+    ["规律作息，坚持运动，状态很好",10],
+    ["大体规律，偶尔熬夜",8],
+    ["经常熬夜，靠咖啡续命",5],
+    ["作息比较乱，身体常喊累",3]]},
+  {dim:0,q:"别人对你外形的第一印象通常是？",opts:[
+    ["经常被夸好看/帅气，回头率不错",10],
+    ["清爽耐看，越看越顺眼",8],
+    ["普普通通，不太起眼",5],
+    ["不太自信，总觉得自己不好看",3]]},
+  {dim:1,q:"你的存款和资产状态更接近？",opts:[
+    ["有房有车或存款充足，心里有底",10],
+    ["有一定存款，正在为目标攒钱",8],
+    ["月光居多，存款不多",5],
+    ["还有负债需要慢慢还",3]]},
+  {dim:2,q:"和亲近的人闹了分歧，你一般怎么处理？",opts:[
+    ["冷静沟通，把话说开不冷战",10],
+    ["先冷静一下，之后主动和好",8],
+    ["闷在心里，等对方来哄",5],
+    ["容易吵起来，事后又后悔",3]]},
+  {dim:3,q:"婚后居住和父母负担这件事，你的情况是？",opts:[
+    ["能独立居住，父母有保障不用操心",10],
+    ["有自己的规划，负担在可控范围",8],
+    ["还没细想，走一步看一步",5],
+    ["父母需要较多照顾，压力不小",3]]},
+  {dim:4,q:"对方心情不好向你倾诉时，你会？",opts:[
+    ["先共情安慰，再一起想办法",10],
+    ["认真听完，陪着聊聊天",8],
+    ["直接给解决方案，讲道理",5],
+    ["不知道说什么，只能干着急",3]]},
+  {dim:5,q:"你的业余生活和社交圈怎么样？",opts:[
+    ["有热爱的爱好，朋友圈子活跃",10],
+    ["有一两个爱好，偶尔和朋友聚",8],
+    ["下班就躺平，刷手机为主",5],
+    ["基本宅家，很少出门社交",3]]}
+];
+
+var TIERS = [
+  {min:85,name:"抢手型 · 头部梯队",desc:"综合竞争力很强，在相亲市场里属于被主动挑选的那一档。你的问题不是能不能找到，而是怎么挑到真正合拍的人——别被条件迷惑，合拍比优秀更重要。"},
+  {min:72,name:"优质型 · 中上梯队",desc:"整体条件扎实、没有明显短板，是相亲市场里很受欢迎的类型。把优势项亮出来、把小短板补一补，你的选择面会相当宽。"},
+  {min:60,name:"稳健型 · 中坚梯队",desc:"你属于稳扎稳打的类型：不靠某一项出圈，靠的是整体靠谱、相处舒服。找准和自己同频的人，你的胜率其实很高。"},
+  {min:0,name:"宝藏型 · 慢热梯队",desc:"你不是一眼惊艳型，而是越了解越加分的宝藏型。相亲的第一印象关对你更重要——把形象和聊天状态调整好，你的内在优势才有机会被看见。"}
+];
+
+var cur=0, answers=new Array(12).fill(null), result=null;
+var $=function(id){return document.getElementById(id)};
+function show(id){
+  ["cover","quiz","loading","result"].forEach(function(s){$(s).classList.toggle("on",s===id)});
+  window.scrollTo(0,0);
+}
+function toast(msg){
+  var t=$("toast");t.textContent=msg;t.classList.add("on");
+  setTimeout(function(){t.classList.remove("on")},2200);
+}
+
+function renderQ(){
+  var q=QUESTIONS[cur];
+  $("qNow").textContent=cur+1;
+  var pct=Math.round((cur+1)/12*100);
+  $("qPct").textContent=pct+"%";
+  $("qBar").style.width=pct+"%";
+  $("qTag").textContent=DIMS[q.dim].name;
+  $("qText").textContent=q.q;
+  $("backBtn").disabled=cur===0;
+  var box=$("qOpts");box.innerHTML="";
+  var letters=["A","B","C","D"];
+  q.opts.forEach(function(o,i){
+    var b=document.createElement("button");
+    b.className="opt"+(answers[cur]===i?" picked":"");
+    b.innerHTML='<span class="letter">'+letters[i]+'</span><span></span>';
+    b.children[1].textContent=o[0];
+    b.onclick=function(){
+      answers[cur]=i;
+      box.querySelectorAll(".opt").forEach(function(el){el.classList.remove("picked")});
+      b.classList.add("picked");
+      setTimeout(function(){
+        if(cur<11){cur++;renderQ()}else{finish()}
+      },260);
+    };
+    box.appendChild(b);
+  });
+}
+$("startBtn").onclick=function(){cur=0;answers=new Array(12).fill(null);show("quiz");renderQ()};
+$("backBtn").onclick=function(){if(cur>0){cur--;renderQ()}};
+$("againBtn").onclick=function(){cur=0;answers=new Array(12).fill(null);show("cover")};
+
+function finish(){
+  show("loading");
+  var texts=["正在分析你的六维数据…","正在计算综合定位…","正在生成提升建议…"];
+  var i=0;
+  var iv=setInterval(function(){i++;if(i<texts.length)$("loadText").textContent=texts[i]},650);
+  setTimeout(function(){clearInterval(iv);compute();show("result")},2000);
+}
+
+function compute(){
+  var sums=[0,0,0,0,0,0];
+  QUESTIONS.forEach(function(q,idx){sums[q.dim]+=q.opts[answers[idx]][1]});
+  var scores=sums.map(function(s){return Math.round(s/20*100)});
+  var total=Math.round(scores.reduce(function(a,b){return a+b},0)/6);
+  var tier=TIERS.filter(function(t){return total>=t.min})[0];
+  var order=scores.map(function(s,i){return{i:i,s:s}}).sort(function(a,b){return b.s-a.s});
+  var good=order.slice(0,2), up=order.slice(-2).reverse();
+  var beat=Math.min(97,Math.max(18,Math.round((total-30)/70*88+8)));
+  result={scores:scores,total:total,tier:tier,good:good,up:up,beat:beat};
+
+  $("tierName").textContent=tier.name;
+  $("tierDesc").textContent=tier.desc;
+  $("beatPct").textContent="超过 "+beat+"%";
+  /* animated score */
+  var n=0,arc=$("ringArc");
+  var iv=setInterval(function(){
+    n+=2;if(n>=total){n=total;clearInterval(iv)}
+    $("totalScore").textContent=n;
+    arc.style.strokeDashoffset=351.9*(1-n/100);
+  },24);
+
+  drawRadar(scores);
+  var bars=$("dimBars");bars.innerHTML="";
+  DIMS.forEach(function(d,i){
+    var row=document.createElement("div");row.className="dimrow";
+    row.innerHTML='<span></span><div class="track"><div class="fill"></div></div><span class="val"></span>';
+    row.children[0].textContent=d.name;
+    row.children[2].textContent=scores[i];
+    bars.appendChild(row);
+    setTimeout(function(){row.querySelector(".fill").style.width=scores[i]+"%"},80+i*90);
+  });
+
+  $("goodTags").innerHTML=good.map(function(g){
+    return '<span class="tag good">'+DIMS[g.i].name+" "+g.s+"分</span>"}).join("");
+  $("goodNote").textContent=DIMS[good[0].i].good;
+  $("upTags").innerHTML=up.map(function(g){
+    return '<span class="tag up">'+DIMS[g.i].name+" "+g.s+"分</span>"}).join("");
+  $("upNote").textContent=DIMS[up[0].i].up;
+
+  $("tips").innerHTML=up.map(function(g){
+    var tip=DIMS[g.i].tip;
+    return '<div class="tip"><b>'+tip.t+'</b><p>'+tip.p+"</p></div>";
+  }).join("");
+
+  var g0=DIMS[good[0].i].name;
+  $("matchText").textContent="你的王牌是「"+g0+"」，相亲时要主动把这一面展示出来，而不是等对方慢慢发现。"
+    +"选人时优先找价值观和生活节奏合拍的，条件互补比条件对等更重要。"
+    +(total>=72?"以你的定位，完全可以放慢节奏、多见几个再定，别被催婚节奏带跑。"
+      :"节奏上别贪多：认真准备每一次见面，形象和状态拉满，你的转化率会明显高于广撒网。");
+}
+
+function drawRadar(scores){
+  var cx=150,cy=138,R=92;
+  function pt(i,r){
+    var a=-Math.PI/2+i*Math.PI/3;
+    return (cx+Math.cos(a)*r).toFixed(1)+","+(cy+Math.sin(a)*r).toFixed(1);
+  }
+  var s='<svg width="300" height="276" viewBox="0 0 300 276" role="img" aria-label="六维雷达图">';
+  [0.25,0.5,0.75,1].forEach(function(f){
+    s+='<polygon points="'+DIMS.map(function(_,i){return pt(i,R*f)}).join(" ")+'" fill="none" stroke="#efd9cf" stroke-width="1"/>';
+  });
+  DIMS.forEach(function(_,i){
+    var p=pt(i,R).split(",");
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#efd9cf"/>';
+  });
+  s+='<polygon points="'+scores.map(function(v,i){return pt(i,R*v/100)}).join(" ")+
+     '" fill="rgba(224,96,126,.28)" stroke="#b83a5e" stroke-width="2.5" stroke-linejoin="round"/>';
+  scores.forEach(function(v,i){
+    var p=pt(i,R*v/100).split(",");
+    s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#b83a5e"/>';
+  });
+  DIMS.forEach(function(d,i){
+    var p=pt(i,R+26).split(",");
+    s+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="middle" font-size="13" fill="#6d4c55">'+d.name+'</text>';
+  });
+  s+="</svg>";
+  $("radar").innerHTML=s;
+}
+
+/* share copy */
+$("copyBtn").onclick=function(){
+  if(!result)return;
+  var text="我测了「相亲市场定位测试」：综合分 "+result.total+" 分，定位是【"+result.tier.name+"】，"
+    +"优势项是"+DIMS[result.good[0].i].name+"和"+DIMS[result.good[1].i].name
+    +"，可提升项是"+DIMS[result.up[0].i].name+"。12道题测六维，你也来测测你在相亲市场排第几？";
+  function done(){toast("分享文案已复制")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}catch(e){toast("复制失败，请长按手动复制")}
+    document.body.removeChild(ta);
+  }
+};
+
+/* poster */
+var posterURL=null;
+$("posterBtn").onclick=function(){
+  if(!result)return;
+  var c=document.createElement("canvas");c.width=750;c.height=1060;
+  var x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,750,1060);
+  g.addColorStop(0,"#2a1220");g.addColorStop(1,"#180d14");
+  x.fillStyle=g;x.fillRect(0,0,750,1060);
+  var rg=x.createRadialGradient(640,60,10,640,60,420);
+  rg.addColorStop(0,"rgba(224,96,126,.5)");rg.addColorStop(1,"rgba(224,96,126,0)");
+  x.fillStyle=rg;x.fillRect(0,0,750,1060);
+  x.textAlign="center";
+  x.fillStyle="#e8c98f";x.font="24px sans-serif";
+  x.fillText("D A T I N G   M A R K E T   T E S T",375,84);
+  x.fillStyle="#fff6ef";x.font="bold 58px 'Songti SC',serif";
+  x.fillText("相亲市场定位测试",375,162);
+  /* card */
+  roundRect(x,60,205,630,700,30);x.fillStyle="#fffaf6";x.fill();
+  x.fillStyle="#8a6f76";x.font="24px sans-serif";
+  x.fillText("我 的 相 亲 市 场 定 位",375,268);
+  x.fillStyle="#b83a5e";x.font="bold 52px 'Songti SC',serif";
+  x.fillText(result.tier.name,375,336);
+  x.fillStyle="#2b1820";x.font="bold 96px 'Songti SC',serif";
+  x.fillText(result.total+" 分",375,452);
+  x.fillStyle="#8a6f76";x.font="26px sans-serif";
+  x.fillText("综合竞争力 · 超过 "+result.beat+"% 的同龄相亲人群",375,498);
+  /* bars */
+  var y=552;
+  DIMS.forEach(function(d,i){
+    x.textAlign="left";x.fillStyle="#5c4048";x.font="27px sans-serif";
+    x.fillText(d.name,110,y+8);
+    roundRect(x,248,y-14,340,18,9);x.fillStyle="#f3e2d8";x.fill();
+    var bg=x.createLinearGradient(248,0,588,0);
+    bg.addColorStop(0,"#c99a5c");bg.addColorStop(1,"#e0607e");
+    roundRect(x,248,y-14,340*result.scores[i]/100,18,9);x.fillStyle=bg;x.fill();
+    x.fillStyle="#b83a5e";x.font="bold 27px sans-serif";
+    x.fillText(result.scores[i],604,y+8);
+    y+=52;
+  });
+  x.textAlign="center";x.fillStyle="#6d4c55";x.font="27px sans-serif";
+  x.fillText("优势："+DIMS[result.good[0].i].name+" · "+DIMS[result.good[1].i].name+
+             "　可提升："+DIMS[result.up[0].i].name,375,892);
+  x.fillStyle="#c9a294";x.font="25px sans-serif";
+  x.fillText("12道题测六维 · 你也来测测排第几",375,972);
+  x.fillStyle="#9c766c";x.font="21px sans-serif";
+  x.fillText("纯属趣味娱乐，结果仅供参考",375,1016);
+  posterURL=c.toDataURL("image/png");
+  $("posterImg").src=posterURL;
+  $("posterModal").classList.add("on");
+};
+function roundRect(x,a,b,w,h,r){
+  x.beginPath();
+  x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);
+  x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();
+}
+$("closeModal").onclick=function(){$("posterModal").classList.remove("on")};
+$("posterModal").addEventListener("click",function(e){
+  if(e.target===this)this.classList.remove("on");
+});
+$("downloadBtn").onclick=function(){
+  if(!posterURL)return;
+  var a=document.createElement("a");
+  a.href=posterURL;a.download="相亲市场定位测试结果.png";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  toast("海报已生成，如未下载请长按图片保存");
+};
+</script>
+</body>
+</html>
